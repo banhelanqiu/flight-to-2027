@@ -9,18 +9,20 @@
 // Pre-mounts & pre-decodes all <img> layers in DOM so switching photos has 0.0ms decode latency!
 
 const DEFAULT_PHOTO_URLS = [
-  './assets/photos/placeholder_01.svg',
-  './assets/photos/placeholder_02.svg',
-  './assets/photos/placeholder_03.svg',
-  './assets/photos/placeholder_04.svg',
-  './assets/photos/placeholder_05.svg',
-  './assets/photos/placeholder_06.svg',
-  './assets/photos/placeholder_07.svg',
-  './assets/photos/placeholder_08.svg',
-  './assets/photos/placeholder_09.svg',
-  './assets/photos/placeholder_10.svg',
-  './assets/photos/placeholder_11.svg',
-  './assets/photos/placeholder_12.svg',
+  './assets/photos/photo_01.jpg',
+  './assets/photos/photo_02.jpg',
+  './assets/photos/photo_03.jpg',
+  './assets/photos/photo_04.jpg',
+  './assets/photos/photo_05.jpg',
+  './assets/photos/photo_06.jpg',
+  './assets/photos/photo_07.jpg',
+  './assets/photos/photo_08.jpg',
+  './assets/photos/photo_09.jpg',
+  './assets/photos/photo_10.jpg',
+  './assets/photos/photo_11.jpg',
+  './assets/photos/photo_12.jpg',
+  './assets/photos/photo_13.jpg',
+  './assets/photos/photo_14.jpg',
 ];
 
 // Exact 125.85 BPM beat grid (`t(N) = 0.460 + N * 0.4766s`, verified against bgm.mp3 PCM & REF_CUTs!):
