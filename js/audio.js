@@ -35,9 +35,11 @@ export class MusicBeatEngine {
 
   _ensureContext() {
     if (this.ctx) {
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch {} }
       return;
     }
+    // Mobile Safari / WeChat: AudioContext 必须在用户手势里创建或 resume，否则永远的 state === 'suspended'
+    // 旧逻辑只在第二次调用时 resume，首次创建后一直挂着，表现就是「按钮点了、动画走了、但完全没声音」。
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
 
@@ -65,11 +67,25 @@ export class MusicBeatEngine {
     this.noiseBuf = this.ctx.createBuffer(1, len, rate);
     const nd = this.noiseBuf.getChannelData(0);
     for (let i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
+
+    try { this.ctx.resume(); } catch {}
+  }
+
+  // 移动端解锁：任何一次触摸都尝试把 AudioContext 拉起来（微信 / iOS 需要手势内 resume）
+  unlock() {
+    this._ensureContext();
+    if (this.ctx && this.ctx.state !== 'running') {
+      try { this.ctx.resume(); } catch {}
+    }
   }
 
   async play() {
     this._ensureContext();
+    if (this.ctx && this.ctx.state !== 'running') {
+      try { await this.ctx.resume(); } catch {}
+    }
     try {
+      this.audioEl.muted = this.muted;
       await this.audioEl.play();
       this.isPlaying = true;
       return true;

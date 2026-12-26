@@ -358,6 +358,15 @@ class FPVFireworksApp {
   }
 
   _initInputs() {
+    // 移动端音频解锁：iOS Safari / 微信内置浏览器的 AudioContext 必须在用户手势内 resume
+    const unlockAudio = () => { if (this.music) this.music.unlock(); };
+    window.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+    window.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
+    document.addEventListener('WeixinJSBridgeReady', unlockAudio, { once: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) unlockAudio();
+    });
+
     const dom = this.renderer.domElement;
     let dragging = false;
     let lastX = 0;
